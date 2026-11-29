@@ -788,12 +788,26 @@
           photos: photosData
         };
         const jsonStr = JSON.stringify(fullBackup, null, 2);
+        const fileDate = (getTodayString() || 'backup').replace(/\//g, '-');
+        const fileName = `mr-herres-backup-${fileDate}.json`;
+
+        // 1. Native Android APK opslag rechtstreeks in Samsung 'Downloads'-map
+        if (window.MrHerresNative && typeof window.MrHerresNative.saveToDownloads === 'function') {
+          const result = window.MrHerresNative.saveToDownloads(fileName, jsonStr);
+          if (result === 'OK') {
+            showToast(`Opgeslagen in Downloads: ${fileName} 📂`);
+          } else {
+            alert('Backup opslaan mislukt: ' + result);
+          }
+          return;
+        }
+
+        // 2. Standaard Browser / iPhone download
         const blob = new Blob([jsonStr], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const downloadAnchor = document.createElement('a');
         downloadAnchor.href = url;
-        const fileDate = (getTodayString() || 'backup').replace(/\//g, '-');
-        downloadAnchor.download = `mr-herres-backup-${fileDate}.json`;
+        downloadAnchor.download = fileName;
         document.body.appendChild(downloadAnchor);
         downloadAnchor.click();
         downloadAnchor.remove();
