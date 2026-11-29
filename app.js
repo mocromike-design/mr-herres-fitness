@@ -319,17 +319,22 @@
     const daysContainer = document.getElementById('daysScroll');
     if (!daysContainer) return;
 
+    // Synchroniseer actieve week-knop met opgeslagen state
+    document.querySelectorAll('.week-switch-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.week === currentWeek);
+    });
+
     // Filter dagen op basis van actieve week (Week 1 = -1, Week 2 = -2)
     const suffix = currentWeek === '1' ? '-1' : '-2';
     const activeDays = window.HERRES_DATA.dagen.filter(d => d.id.endsWith(suffix));
 
     daysContainer.innerHTML = activeDays.map(day => {
       const isActive = day.id === currentDayId;
-      const shortName = day.id.split('-')[0]; // bv. MA, DI
+      const subLabel = day.type || `Schema ${currentWeek === '1' ? 'A' : 'B'}`;
       return `
         <div class="day-pill ${isActive ? 'active' : ''}" data-day="${day.id}">
-          <span class="day-code">${shortName}</span>
-          <span class="day-sub">Week ${currentWeek === '1' ? 'A' : 'B'}</span>
+          <span class="day-code">${day.id}</span>
+          <span class="day-sub">${subLabel}</span>
         </div>
       `;
     }).join('');
@@ -404,7 +409,8 @@
     listContainer.querySelectorAll('.exercise-card').forEach(card => {
       card.addEventListener('click', () => {
         const id = card.dataset.id;
-        const ex = window.HERRES_DATA.schema.find(item => item.id === id);
+        const ex = window.HERRES_DATA.schema.find(item => item.id === id && item.dag === currentDayId)
+          || window.HERRES_DATA.schema.find(item => item.id === id);
         if (ex) openExerciseModal(ex);
       });
     });
@@ -418,7 +424,9 @@
 
     // Titels & Doelwit
     document.getElementById('modalExerciseName').textContent = exercise.oefening;
-    document.getElementById('modalExerciseMeta').textContent = `${exercise.sets} sets × ${exercise.reps} herhalingen • ${exercise.doelwit}`;
+    const repsStr = String(exercise.reps).trim();
+    const repsDisplay = /^\d+(-\d+)?$/.test(repsStr) ? `${repsStr} reps` : repsStr;
+    document.getElementById('modalExerciseMeta').textContent = `${exercise.sets} sets × ${repsDisplay} • ${exercise.doelwit}`;
 
     // Korte beschrijving (max 1 regel)
     const tipText = document.getElementById('modalTipText');

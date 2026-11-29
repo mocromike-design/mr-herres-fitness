@@ -1010,7 +1010,7 @@ body {
 }
 
   </style>
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 
@@ -1023,13 +1023,13 @@ body {
         </div>
         <div>
           <h1 class="brand-title">Mr. Herres</h1>
-          <span class="brand-subtitle">Trainingsapp</span>
+          <span class="brand-subtitle">Trainingsschema II • ULPPL</span>
         </div>
       </div>
       <div class="header-actions">
-        <button id="openPeriodBtn" class="icon-btn" title="Periodisering">
+        <button id="openPeriodBtn" class="icon-btn" title="Richtlijnen voor Gewichtopbouw & Herstel">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-          Schema
+          Regels
         </button>
         <button id="openDataBtn" class="icon-btn" title="Mijn Gegevens">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -1041,20 +1041,20 @@ body {
   <!-- Hoofdinhoud -->
   <main class="main-content">
     
-    <!-- Periodisering Alert Banner -->
+    <!-- Programma & Richtlijnen Banner -->
     <section class="period-banner">
       <div class="period-info">
-        <h3>Periodiserings Cyclus</h3>
-        <p>Voer 4 weken uit volgens RIR (Reps in Reserve) richtlijn.</p>
+        <h3>Doorlopende 2-Wekencyclus</h3>
+        <p>Vaste doel-herhalingen, gebalanceerd armvolume & minimale onderrugbelasting.</p>
       </div>
-      <button class="period-toggle-btn" onclick="document.getElementById('openPeriodBtn').click()">Uitleg bekijken</button>
+      <button class="period-toggle-btn" onclick="document.getElementById('openPeriodBtn').click()">Richtlijnen</button>
     </section>
 
     <!-- Dag & Week Kiezer -->
     <section class="day-selector-section">
       <div class="week-switch-wrapper">
-        <button class="week-switch-btn active" data-week="1">Week A</button>
-        <button class="week-switch-btn" data-week="2">Week B</button>
+        <button class="week-switch-btn active" data-week="1">Week 1 — Schema A</button>
+        <button class="week-switch-btn" data-week="2">Week 2 — Schema B</button>
       </div>
       
       <div class="section-label">
@@ -1091,7 +1091,7 @@ body {
 
       <!-- 1-Regelige Instructie -->
       <div class="tip-box">
-        <span class="tip-label">Uitvoeringstip (Max 1 regel)</span>
+        <span class="tip-label">Focus & Uitvoeringstip</span>
         <div class="tip-text" id="modalTipText">Houd je schouders naar achteren en duw krachtig uit.</div>
       </div>
 
@@ -1140,7 +1140,7 @@ body {
           </div>
           <div class="form-group">
             <label for="logNotes">Notitie (optioneel)</label>
-            <input type="text" id="logNotes" placeholder="bv. RIR 1">
+            <input type="text" id="logNotes" placeholder="bv. strak gehaald">
           </div>
         </div>
         <button class="primary-btn" id="saveLogBtn">
@@ -1174,15 +1174,15 @@ body {
     </div>
   </div>
 
-  <!-- MODAL: PERIODISERING OVERZICHT -->
+  <!-- MODAL: RICHTLIJNEN VOOR GEWICHTOPBOUW & HERSTEL -->
   <div class="modal-overlay" id="periodModal">
     <div class="modal-container">
       <div class="modal-header">
         <div class="modal-title-group" style="display: flex; align-items: center; gap: 12px;">
           <img src="logo.jpg" alt="Logo" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--accent); object-fit: cover; flex-shrink: 0;">
           <div>
-            <h2>Periodisering Schema</h2>
-            <p>4 Weken Krachtopbouw & Deload</p>
+            <h2>Gewichtopbouw & Herstel</h2>
+            <p>5-Daags ULPPL • Doorlopende 2-Wekencyclus</p>
           </div>
         </div>
         <button class="close-btn" id="closePeriodBtn">&times;</button>
@@ -1190,20 +1190,20 @@ body {
 
       <div class="period-list">
         <div class="period-item">
-          <div class="period-week-title">Week 1: Week A (RIR 2)</div>
-          <div class="period-desc">Voer Week A uit. Houd 2 herhalingen over in reserve bij elke zware werkset.</div>
+          <div class="period-week-title">Doorlopende 2-wekencyclus</div>
+          <div class="period-desc">Wissel doorlopend Week 1 (Schema A) en Week 2 (Schema B) met elkaar af, met het weekend als vaste rustdagen.</div>
         </div>
         <div class="period-item">
-          <div class="period-week-title">Week 2: Week B (RIR 1)</div>
-          <div class="period-desc">Voer Week B uit. Verhoog het gewicht of de herhalingen iets. Houd nog 1 herhaling over.</div>
+          <div class="period-week-title">1. Verhoog pas als álle sets strak lukken</div>
+          <div class="period-desc">Haal je bij een oefening in alle voorgeschreven sets het doelgetal (bijvoorbeeld 4 × 8) met gecontroleerde techniek en voel je dat je meer aankunt? Verhoog dan de eerstvolgende keer dat die week terugkomt het gewicht met de kleinste stap (+2,5 kg aan de stang of één stapje op het blok).</div>
         </div>
         <div class="period-item">
-          <div class="period-week-title">Week 3: Week A (RIR 0 - Maximaal)</div>
-          <div class="period-desc">Voer Week A uit. Ga tot het uiterste met zwaardere gewichten (tot technisch spierfalen).</div>
+          <div class="period-week-title">2. Forceer de bovengrens nooit vanuit je onderrug</div>
+          <div class="period-desc">Na een gewichtsverhoging is het normaal dat je in set 1 en 2 het doelgetal haalt, maar in set 3 of 4 op 6 of 7 herhalingen stopt. Stop de set zodra je techniek minder wordt en ga nooit vanuit je onderrug trekken om de laatste herhaling te forceren. Laat dit gewicht staan totdat je er in alle sets weer strak het doelgetal mee haalt.</div>
         </div>
         <div class="period-item">
-          <div class="period-week-title">Week 4: Week B (Deload)</div>
-          <div class="period-desc">Voer Week B uit als Deload. Pak 20% minder gewicht, haal 1 set van elke oefening af. Geef je zenuwstelsel en pezen rust.</div>
+          <div class="period-week-title">3. Deload op gevoel in plaats van op de kalender</div>
+          <div class="period-desc">Een verplichte deload om de 4 weken is niet nodig. Neem pas één rustigere herstelweek (~20% minder gewicht en 1 set minder per oefening) als je merkt dat gewrichten zeuren, je slaap achteruitgaat of je een hele week nergens meer vooruitkomt.</div>
         </div>
       </div>
     </div>
@@ -1251,7 +1251,7 @@ body {
   <div class="toast-msg" id="toast">Opgeslagen!</div>
 
   <!-- Scripts -->
-  <script src="data.js?v=13"></script>
-  <script src="app.js?v=13"></script>
+  <script src="data.js?v=14"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>
